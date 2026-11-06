@@ -1,9 +1,9 @@
 {{ define "verified-link" }}
     {{ $status := ValidateURL .manifest_url .target_url }}
 
-    <a href="{{ .target_url.URL }}" rel="noreferer nofollow" class="link"
+    <a href="{{ .target_url.URL }}" rel="noreferrer nofollow"
         title="{{ trimPrefix "http://" (trimPrefix "https://" .target_url.URL) }}"
-        aria-label="Visit {{ if $status.Verified }}UNVERIFIED{{ end }} {{ .label }}"
+        aria-label="Visit {{ .target_url.URL }}{{ if not $status.Verified }} (unverified){{ end }}"
         {{ if not $status.Verified }}data-unverified="true"{{ end }}
     >
 
@@ -15,7 +15,7 @@
         {{ end }}
 
         {{ if .icon }}
-            <img src="{{ .icon }}" alt="" aria-hidden="true" class="link-icon" />
+            <img src="{{ .icon }}" alt="" aria-hidden="true" />
         {{ end }}
 
         {{ if .label }}

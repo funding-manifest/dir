@@ -1,22 +1,22 @@
 {{ define "browse" }}
 {{ template "header" . }}
-<section class="browse">
+<section>
   <div class="row">
     <div class="col-9">
-      <nav class="pagination top" aria-label="Result pages">
+      <nav class="hstack gap-1 mb-6" aria-label="Result pages">
         {{ .Data.Pagination }}
       </nav>
     </div>
-    <div class="col-3 order align-right">
-      <select name="order_by">
-        <option class="created_at">Created</option>
-        <option class="updated_at">Updated</option>
-        <option class="name">Name</option>
-      </select>
-      <select name="order">
-        <option class="desc">Desc</option>
-        <option class="asc">Asc</option>
-      </select>
+    <div class="col-3 order vstack mb-6">
+      <label>Sort by<select name="order_by">
+        <option value="created_at">Created</option>
+        <option value="updated_at">Updated</option>
+        <option value="name">Name</option>
+      </select></label>
+      <label>Direction<select name="order">
+        <option value="desc">Descending</option>
+        <option value="asc">Ascending</option>
+      </select></label>
     </div>
   </div>
 
@@ -30,7 +30,7 @@
     {{ template "entity-list" . }}
   {{ end }}
 
-  <nav class="pagination top" aria-label="Result pages">
+  <nav class="hstack gap-1 mb-6" aria-label="Result pages">
     {{ .Data.Pagination }}
   </nav>
 

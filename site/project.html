@@ -1,26 +1,26 @@
 {{ define "project-page" }}
 {{ template "header" . }}
 
-<section class="project" aria-labelledby="tab-project">
+<section aria-labelledby="tab-project">
   {{ $r := .Data.Project }}
     <div class="row">
-      <div class="col-7" role="region">
-        <div class="description" aria-label="Project description">{{ Nl2br $r.Description }}</div>
+      <div class="col-7">
+        <div aria-label="Project description">{{ Nl2br $r.Description }}</div>
 
         <hr />
         <p>
           <a href="{{ $.RootURL }}/view/funding/{{ $.Data.Manifest.GUID }}" class="button">
-            <img src="{{ .RootURL }}/static/ico-wallet.svg" alt="" aria-hidden="true" />
+
             Fund this project
           </a>
         </p>
       </div>
 
       <div class="col-4 col-end" role="region" aria-label="Properties">
-        <div class="props">
-          <div class="block" role="region" aria-labelledby="links-title">
-            <h4 class="title" id="links-title">Links</h4>
-            <div class="meta">
+        <div class="card vstack gap-6">
+          <div role="region" aria-labelledby="links-title">
+            <h2 id="links-title">Links</h2>
+            <div class="vstack gap-2">
               {{ template "verified-link"
                 ( dict
                   "manifest_url" $.Data.Manifest.URL
@@ -40,19 +40,19 @@
             </div>
           </div><!-- links -->
 
-          <div class="block licenses" role="region" aria-labelledby="license-title">
-            <h4 class="title" id="license-title">License</h4>
-            <ul class="flat">
+          <div role="region" aria-labelledby="license-title">
+            <h2 id="license-title">License</h2>
+            <ul class="unstyled">
             {{ range $l := $r.Licenses }}
-              <li class="text-grey">
+              <li class="text-light">
                   <a href="/search?type=project&license={{ $l }}">{{ trimPrefix "spdx:" $l }}</a>
               </li>
             {{ end }}
             </ul>
           </div><!-- licenses -->
 
-          <div class="block tags" role="region" aria-labelledby="tags-title">
-            <h4 class="title" id="tags-title">Tags</h4>
+          <div role="region" aria-labelledby="tags-title">
+            <h2 id="tags-title">Tags</h2>
             {{ template "tags" $r.Tags }}
           </div><!-- tags -->
         </div><!-- props -->
@@ -60,7 +60,7 @@
     </div>
 
     {{ if .Data.ErrMessage }}
-        <div class="message error">{{ .Data.ErrMessage }}</div>
+        <div role="alert" data-variant="danger" class="vstack mb-4">{{ .Data.ErrMessage }}</div>
     {{ end }}
 </section>
 

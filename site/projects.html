@@ -3,10 +3,10 @@
 
 <h2>Projects ({{ len .Data.Manifest.Projects }})</h2>
 
-<section class="results projects" aria-labelledby="tab-projects">
-  <ul>
+<section aria-labelledby="tab-projects">
+  <ul class="unstyled vstack gap-4">
       {{ range $r := .Data.Manifest.Projects }}
-      <li class="result">
+      <li class="card">
         {{ template "project" $r }}
       </li>
       {{ end }}

@@ -1,36 +1,36 @@
 {{ define "entity" }}
 {{ template "header" . }}
 
-<section class="entity" role="tabpanel" aria-labelledby="tab-entity">
+<section aria-labelledby="tab-entity">
     <header>
       <div class="row">
-        <div class="entity col-9">
+        <div class="col-9">
           <div>{{ Nl2br $.Data.Manifest.Entity.Description }}</div>
 
           <hr />
           <p>
             <a href="{{ $.RootURL }}/view/funding/{{ $.Data.Manifest.GUID }}" class="button">
-              <img src="{{ .RootURL }}/static/ico-wallet.svg" alt="" aria-hidden="true" />
+
               Fund this {{ if eq $.Data.Manifest.Entity.Type "other" }}entity{{ else }}{{ $.Data.Manifest.Entity.Type }}{{ end }}
             </a>
           </p>
         </div>
-        <div class="entity col-3 col-end meta" role="region" aria-label="Contact">
+        <div class="col-3 col-end vstack" role="region" aria-label="Contact">
           {{ if .Data.Manifest.Entity.Phone }}
-            <div class="item">
+            <div >
               <a href="tel:{{ .Data.Manifest.Entity.Phone }}" title="Phone {{ .Data.Manifest.Entity.Phone }}">
-                <span aria-hidden="true"><img src="{{ .RootURL }}/static/ico-phone.svg" alt="" /> {{ .Data.Manifest.Entity.Phone }}</span>
+                <span><img src="{{ .RootURL }}/static/ico-phone.svg" alt="" /> {{ .Data.Manifest.Entity.Phone }}</span>
               </a>
             </div>
           {{ end }}
 
-          <div class="item">
+          <div >
             <a href="mailto:{{ .Data.Manifest.Entity.Email }}" title="E-mail {{ .Data.Manifest.Entity.Email }}">
-              <span aria-hidden="true"><img src="{{ .RootURL }}/static/ico-email.svg" alt="" /> {{ .Data.Manifest.Entity.Email }}</span>
+              <span><img src="{{ .RootURL }}/static/ico-email.svg" alt="" /> {{ .Data.Manifest.Entity.Email }}</span>
             </a>
           </div>
 
-          <div class="item">
+          <div >
             {{ template "verified-link"
               ( dict
                 "manifest_url" .Data.Manifest.URL
@@ -41,10 +41,10 @@
             }}
           </div>
 
-          <div class="item">
-            <a href="{{ .Data.Manifest.URLStr }}" rel="noreferer nofollow" title="Open manifest file">
-              <span aria-hidden="true">
-                <img src="{{ .RootURL }}/static/ico-code.svg" /> Manifest
+          <div >
+            <a href="{{ .Data.Manifest.URLStr }}" rel="noreferrer nofollow" title="Open manifest file">
+              <span>
+                <img alt="" src="{{ .RootURL }}/static/ico-code.svg" /> Manifest
               </span>
             </a>
           </div>
@@ -53,7 +53,7 @@
     </header>
 
     {{ if .Data.ErrMessage }}
-        <div class="message error">{{ .Data.ErrMessage }}</div>
+        <div role="alert" data-variant="danger" class="vstack mb-4">{{ .Data.ErrMessage }}</div>
     {{ end }}
 </section>
 

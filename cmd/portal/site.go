@@ -537,7 +537,7 @@ func handleSearchPage(c echo.Context) error {
 		heading = "#" + strings.Join(tags, ", ")
 	}
 
-	out.Pagination = template.HTML(pg.HTML("", qp))
+	out.Pagination = paginationHTML(pg.HTML("", qp))
 	out.Title = "Search"
 	out.Heading = heading
 	out.QueryType = typ
@@ -709,7 +709,7 @@ func renderBrowsePage(typ string, c echo.Context) error {
 		Total      int
 		Type       string
 	}{}
-	out.Pagination = template.HTML(pg.HTML("", qp))
+	out.Pagination = paginationHTML(pg.HTML("", qp))
 	out.Results = results
 	out.Total = total
 	out.Type = typ
@@ -774,4 +774,14 @@ func matchHostname(host, pattern string) bool {
 	}
 
 	return false
+}
+
+// paginationHTML adapts the paginator's generated links to Oat buttons.
+func paginationHTML(markup string) template.HTML {
+	return template.HTML(strings.NewReplacer(
+		`class="pg-page pg-selected"`, `class="button small" aria-current="page"`,
+		`class="pg-page"`, `class="button outline small"`,
+		`class="pg-page-first"`, `class="button outline small"`,
+		`class="pg-page-last"`, `class="button outline small"`,
+	).Replace(markup))
 }

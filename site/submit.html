@@ -7,7 +7,7 @@
     <a href="https://floss.fund/faq">See FAQs.</a>
 </p>
 <hr />
-<form method="post" action="" class="submit" aria-label="Submission form">
+<form method="post" action="" aria-label="Submission form">
   <div>
     <label for="funding-url">funding.json manifest URL</label>
     <p>
@@ -22,13 +22,13 @@
 </form>
 
 {{ if .Data.ErrMessage }}
-    <div class="message error">{{ .Data.ErrMessage }}</div>
+    <div role="alert" data-variant="danger" class="vstack mb-4">{{ .Data.ErrMessage }}</div>
 {{ else if eq .Data.Message "success" }}
-    <div class="message success">
+    <div role="alert" data-variant="success" class="vstack mb-4">
         The manifest has been submitted.
     </div>
 {{ else if ne .Data.Message "" }}
-    <div class="message">
+    <div role="alert" class="vstack mb-4">
       {{ .Data.Message }}
     </div>
 {{ end }}

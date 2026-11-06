@@ -1,21 +1,21 @@
 {{ define "entity-list" }}
-<section class="results entities" aria-label="Entity search results">
-    <ul>
+<section aria-label="Entity search results">
+    <ul class="unstyled vstack gap-4">
         {{ range $r := .Data.Results }}
-        <li class="result">
+        <li class="card">
           <header>
             <div class="row">
                 <div class="col-9">
-                  <div class="title">
-                    <h4><a href="{{ $.RootURL }}/view/{{ $r.ManifestGUID }}">{{ .Name }}</a></h4>
-                    <div class="meta text-grey">
+                  <div class="mb-4">
+                    <h3 class="mb-2"><a href="{{ $.RootURL }}/view/{{ $r.ManifestGUID }}">{{ .Name }}</a></h3>
+                    <div class="text-light">
                         <img src="{{ $.RootURL }}/static/ico-{{ $r.Type }}.svg" alt="" aria-hidden="true" /> {{ title $r.Type }} ({{ $r.NumProjects }} projects)
                     </div>
                   </div>
-                  <p class="description">{{ abbrev 200 $r.Description }}</p>
+                  <p>{{ abbrev 200 $r.Description }}</p>
                 </div>
                 <div class="col-3 col-end">
-                    <div class="meta"> 
+                    <div class="hstack">
                       {{ template "verified-link"
                         ( dict
                           "manifest_url" $r.ManifestURL

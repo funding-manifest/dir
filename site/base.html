@@ -11,19 +11,16 @@
   <meta property="og:image" content="{{ .RootURL }}/static/thumb.png">
   <link rel="shortcut icon" href="{{ .RootURL }}/static/favicon.png" />
 
-  <link rel="stylesheet" type="text/css" media="screen" href="{{ .RootURL }}/static/base.css?v={{ .AssetVer }}" />
+  <link rel="stylesheet" type="text/css" media="screen" href="{{ .RootURL }}/static/vendor/oat/oat.min.css?v={{ .AssetVer }}" />
   <link rel="stylesheet" type="text/css" media="screen" href="{{ .RootURL }}/static/style.css?v={{ .AssetVer }}" />
 </head>
 
 <body>
-<section class="mast">
-  <header class="header">
-    <div class="container">
-      <div class="row bar">
-        <div class="col-4">
-          <div class="logo"><a href="{{ .RootURL }}" aria-label="Home"><img src="{{ .RootURL }}/static/logo.svg" alt="FLOSS/Fund directory logo" /></a></div>
-        </div>
-        <nav class="col-8 col-end nav" aria-label="Main navigation">
+<a href="#main" class="skip-link button">Skip to content</a>
+<header class="container mt-6">
+      <div class="hstack justify-between mb-8">
+        <a href="{{ .RootURL }}/" aria-label="FLOSS/Fund directory home"><img class="logo" src="{{ .RootURL }}/static/logo.svg" alt="FLOSS/Fund directory" /></a>
+        <nav class="hstack" aria-label="Main navigation">
           <a href="{{ .RootURL }}/submit">Submit</a>
           <a href="{{ .RootURL }}/browse/projects">Browse</a>
           <a href="https://floss.fund">FLOSS/Fund</a>
@@ -31,28 +28,26 @@
       </div>
 
       {{ $q := HasField .Data "QueryType" }}
-      <form action="{{ $.RootURL }}/search" class="search" aria-label="Search form">
-          <div class="input">
-            <input type="text" name="q" required maxlength="128" value="{{ if $q }}{{ .Data.Query }}{{ end }}"
-              data-autocomp-tags placeholder="eg: developer-tools / project name / author name"
-              {{ if or (HasField .Data "Index") (HasField .Data "Q")  }}autofocus{{ end }} />
-            <button type="submit">Search</button>
-          </div>
-          <fieldset class="row options text-grey" role="group" aria-label="Search options">
-            <div class="col-6">
-              <label><input type="radio" name="type" value="project" id="type-project" {{ if or (not $q) (eq .Data.QueryType "project" ) }}checked{{ end }} /> Projects</label>
-              <label><input type="radio" name="type" value="entity" {{ if and $q (eq .Data.QueryType "entity" ) }}checked{{ end }} /> Entities</label>
-            </div>
-          </fieldset>
+      <form action="{{ $.RootURL }}/search" class="search mb-8" role="search" aria-label="Directory">
+        <label for="search-query">Search the directory</label>
+        <fieldset class="group mb-2">
+          <input id="search-query" type="search" name="q" required maxlength="128" value="{{ if $q }}{{ .Data.Query }}{{ end }}"
+            placeholder="Project name, author, or tag" />
+          <button type="submit">Search</button>
+        </fieldset>
+        <fieldset class="hstack">
+          <legend>Search for</legend>
+          <label><input type="radio" name="type" value="project" {{ if or (not $q) (eq .Data.QueryType "project") }}checked{{ end }} /> Projects</label>
+          <label><input type="radio" name="type" value="entity" {{ if and $q (eq .Data.QueryType "entity") }}checked{{ end }} /> Entities</label>
+        </fieldset>
       </form>
 
-
       {{ if HasField .Data "Manifest" }}
-        <div class="heading">
+        <div class="mb-6">
           <div class="row">
             <div class="col-8">
-              <h1 class="title">{{ .Data.Heading }}</h1>
-              <div class="subheading meta text-grey">
+              <h1>{{ .Data.Heading }}</h1>
+              <div class="text-light">
                 {{ if and (HasField .Data "Project") (ne .Data.Project.GUID "") }}
                   <a href="{{ .RootURL }}/view/{{ .Data.Manifest.GUID }}">
                     by <img src="{{ .RootURL }}/static/ico-{{ .Data.Manifest.Entity.Type }}.svg" alt="" aria-hidden="true" /> {{ title .Data.Manifest.Entity.Name }}
@@ -63,60 +58,61 @@
               </div><!-- subheading -->
             </div>
             <div class="col-4 col-end">
-              <div class="align-right">
-                <label for="modal-1" class="icon-button">Report <img src="/static/ico-flag.svg" alt="" aria-hidden="true" title="Report"/></label>
-              </div>
-              <input hx-get="/report/{{ .Data.Manifest.GUID }}" hx-target="#report" type="checkbox" id="modal-1" class="modal-toggle" />
-              <div class="modal-overlay" id="report"></div>
-            </div> <!-- Report -->
+              <button type="button" class="outline small" commandfor="report-dialog" command="show-modal"
+                hx-get="{{ .RootURL }}/report/{{ .Data.Manifest.GUID }}" hx-target="#report">Report listing</button>
+            </div>
+
           </div>
         </div>
-      {{ else }}
-        <h1 class="title">{{ .Data.Heading }}</h1>
+      {{ else if .Data.Heading }}
+        <h1>{{ .Data.Heading }}</h1>
       {{ end }}
 
       {{ if .Data.Tabs }}
-        <nav class="tabs" role="tablist">
+        <nav class="hstack gap-2 mt-6" aria-label="Listing sections">
         {{ range $t := .Data.Tabs }}
-          <a href="{{ $t.URL }}" id="tab-{{ $t.ID }}" class="tab {{ if $t.Selected }}sel{{ end }}" role="tab" {{ if $t.Selected }}aria-selected="true"{{ end }}>
+          <a href="{{ $t.URL }}" id="tab-{{ $t.ID }}" class="button small {{ if not $t.Selected }}outline{{ end }}" {{ if $t.Selected }}aria-current="page"{{ end }}>
             <span>{{ $t.Label }}</span>
           </a>
         {{ end }}
         </nav>
       {{ end }}
-    </div>
-  </header>
-</section>
-  <div class="container main">
-    <section class="section content">
+</header>
+<main id="main" class="container mb-8" tabindex="-1">
 
 {{ end }}
 
 {{ define "footer" }}
     {{ if HasField .Data "Manifest" }}{{ template "crawl-error" . }}{{ end }}
 
-    </section>
-  </div>
+</main>
 
-    <dialog class="unverified-link">
-        <div>
-            <h3><img src="/static/ico-warning.svg" alt="Unverified" aria-hidden="true" /> Unverified URL</h3>
-            <p>
-                The funding manifest has not provided proof via <code>wellKnown</code> that this link is associated with it.
-                <a href="https://fundingjson.org/#wellknown" target="_blank">Learn more</a>.
-            </p>
-            <div class="dialog-buttons">
-                <button class="button button-outline btn-cancel">Cancel</button>
-                <a href="#" class="button continue-link" >Continue</a>
-            </div>
-        </div>
-    </dialog>
+  <dialog id="report-dialog" closedby="any" aria-labelledby="report-title">
+    <header><h2 id="report-title">Report listing</h2></header>
+    <div id="report" aria-live="polite"><p>Loading report form…</p></div>
+    <footer><button type="button" class="outline" commandfor="report-dialog" command="close">Close</button></footer>
+  </dialog>
 
-  <footer class="container footer">
-    &copy; 2024. <a href="https://floss.fund">FLOSS/Fund</a>. 
+  <dialog id="unverified-link" closedby="any" aria-labelledby="unverified-title">
+    <header><h2 id="unverified-title">Unverified URL</h2></header>
+    <div>
+      <p>The funding manifest has not provided proof via <code>wellKnown</code> that this link is associated with it.
+        <a href="https://fundingjson.org/#wellknown" target="_blank" rel="noreferrer">Learn more</a>.</p>
+      <p id="unverified-destination" class="text-light"></p>
+    </div>
+    <footer>
+      <button type="button" class="outline" commandfor="unverified-link" command="close" autofocus>Cancel</button>
+      <a href="#" class="button continue-link">Continue</a>
+    </footer>
+  </dialog>
+
+  <footer class="container text-light mb-6">
+    <hr />
+    &copy; 2024. <a href="https://floss.fund">FLOSS/Fund</a>.
     Listing content licensed under CC BY-SA 4.0.
     <a href="https://github.com/floss-fund/portal">Source.</a>
   </footer>
+  <script type="module" src="{{ .RootURL }}/static/vendor/oat/oat.min.js?v={{ .AssetVer }}"></script>
   <script type="module" src="{{ .RootURL }}/static/htmx.min.js?v={{ .AssetVer }}"></script>
   <script type="module" src="{{ .RootURL }}/static/main.js?v={{ .AssetVer }}"></script>
 </body>

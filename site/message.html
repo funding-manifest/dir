@@ -3,7 +3,7 @@
 
     <h2>{{ .Data.Title }}</h2>
     {{ if .Data.ErrMessage }}
-        <div class="message error">{{ .Data.ErrMessage }}</div>
+        <div role="alert" data-variant="danger" class="vstack mb-4">{{ .Data.ErrMessage }}</div>
     {{ else if .Data.Message }}
         <p>{{ .Data.Message }}</p>
     {{ end }}

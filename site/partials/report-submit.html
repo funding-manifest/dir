@@ -1,21 +1,11 @@
 {{ define "report-submit" }}
-<div class="modal">
-    <div class="modal-header">
-        {{ if .Data.ErrMessage }}
-            <h3 class="modal-title">Report not submitted</h3>
-        {{ else }}
-            <h3 class="modal-title">Report submitted</h3>
-        {{ end }}
-        
-        <label for="modal-1" class="modal-close">&times;</label>
-    </div>
-    <div class="modal-body">
-        {{ if .Data.ErrMessage }}
-            <div class="message error">{{ .Data.ErrMessage }}</div>
-        {{ else }}
-            <p>Report submitted for review.</p>
-        {{ end }}
-    </div>
-    
+<div tabindex="-1">
+    {{ if .Data.ErrMessage }}
+        <h3>Report not submitted</h3>
+        <p role="alert" data-variant="danger">{{ .Data.ErrMessage }}</p>
+    {{ else }}
+        <h3>Report submitted</h3>
+        <p>Report submitted for review.</p>
+    {{ end }}
 </div>
 {{ end }}

@@ -1,16 +1,16 @@
 {{ define "funding" }}
 {{ template "header" . }}
 
-<section class="plans" aria-labelledby="tab-funding">
+<section aria-labelledby="tab-funding">
 	<h2>Plans ({{ len .Data.Manifest.Funding.Plans }})</h2>
-	<div class="table-wrap">
+	<div class="table" tabindex="0" role="region" aria-label="Scrollable data table">
 		<table>
 			<thead>
 				<tr>
-					<th>Plan</th>
-					<th class="amount">Amount</th>
-					<th>Frequency</th>
-					<th>Channel(s)</th>
+					<th scope="col">Plan</th>
+					<th class="align-right">Amount</th>
+					<th scope="col">Frequency</th>
+					<th scope="col">Channel(s)</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -18,16 +18,16 @@
 					<tr id="plan-{{ $p.GUID }}">
 						<td>
 							{{ $p.Name }}
-							<p class="description text-small text-grey">{{ $p.Description }}</p>
+							<p class="text-light">{{ $p.Description }}</p>
 						</td>
-						<td class="amount">
-							<span class="text-grey">{{ $p.Currency }}</span>
+						<td class="align-right">
+							<span class="text-light">{{ $p.Currency }}</span>
 							{{ formatNumber $p.Amount }}
 						</td>
 						<td>
-							<span class="text-grey">{{ title $p.Frequency }}</span>
+							<span class="text-light">{{ title $p.Frequency }}</span>
 						</td>
-						<td class="channel-type text-small" width="20%">
+						<td>
 							<ul>
 							{{ range $c := $p.Channels }}
 								{{- $ch := index $.Data.Manifest.Channels $c -}}
@@ -44,33 +44,33 @@
 
 <section class="channels">
 	<h2>Payment channels ({{ len .Data.Manifest.Funding.Channels }})</h2>
-	<div class="table-wrap">
+	<div class="table" tabindex="0" role="region" aria-label="Scrollable data table">
 		<table>
 			<thead>
 				<tr>
-					<th>Channel</th>
-					<th>Type</th>
-					<th>Address</th>
+					<th scope="col">Channel</th>
+					<th scope="col">Type</th>
+					<th scope="col">Address</th>
 				</tr>
 			</thead>
 			<tbody>
 				{{ range $p := .Data.Manifest.Funding.Channels }}
 					<tr id="channel-{{ $p.GUID }}">
-						<td width="30%">
+						<td>
 							{{ title $p.GUID }}
 						</td>
 						<td>
 							{{ title $p.Type }}
-							<p class="description text-small text-grey">{{ $p.Description }}</p>
+							<p class="text-light">{{ $p.Description }}</p>
 						</td>
 						<td>
 							{{ if not $p.Address }}
 								&mdash;
 							{{ else }}
 								{{ if hasPrefix "http" $p.Address }}
-									<a href="{{ $p.Address }}" title="{{ $p.Address }}" rel="noreferer nofollow">Visit</a>
+									<a href="{{ $p.Address }}" title="{{ $p.Address }}" rel="noreferrer nofollow">Visit</a>
 								{{ else }}
-									<span class="text-small text-grey">{{ $p.Address }}</span>
+									<span class="text-light">{{ $p.Address }}</span>
 								{{ end }}
 							{{ end }}
 						</td>

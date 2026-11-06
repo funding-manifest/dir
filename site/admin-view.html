@@ -1,8 +1,8 @@
 {{ define "admin-view" }} {{ template "header" .}}
 
-<section class="home">
+<section>
   <div class="admin">
-    <div class="block">
+    <div>
       <h3>Manifest List</h3>
 
       <div>
@@ -19,23 +19,23 @@
       </div>
 
       <hr />
-      <table class="manifest-table">
+      <div class="table" tabindex="0" role="region" aria-label="Manifests"><table>
         <thead>
           <tr>
-            <th>Name</th>
-            <th>
-              <div class="filter">
+            <th scope="col">Name</th>
+            <th scope="col">
+              <fieldset class="group">
                 <input
                   type="text"
                   placeholder="GUID"
-                  id="guid"
+                  id="guid" aria-label="Filter by manifest GUID"
                 />
                 <button class="small" onclick="filterGUID()">Filter</button>
-              </div>
+              </fieldset>
             </th>
-            <th>Projects</th>
-            <th>View</th>
-            <th>Status</th>
+            <th scope="col">Projects</th>
+            <th scope="col">View</th>
+            <th scope="col">Status</th>
           </tr>
         </thead>
         <tbody>
@@ -51,7 +51,7 @@
             </td>
             <td>
               <select
-                class="change-status"
+                class="change-status" aria-label="Status for {{ .Entity.Name }}"
                 id="status-{{ .ID }}"
                 name="status-{{ .ID }}"
               >
@@ -62,16 +62,16 @@
                 <option value="disabled">disabled</option>
                 <option value="blocked">blocked</option>
               </select>
-              <span class="change-status-icon"></span>
+              <span class="change-status-icon" role="status"></span>
             </td>
           </tr>
           {{ end }} {{ else }}
           <tr>
-            <td colspan="4">No manifests found</td>
+            <td colspan="5">No manifests found</td>
           </tr>
           {{ end }}
         </tbody>
-      </table>
+      </table></div>
 
       <hr />
 
@@ -156,6 +156,6 @@
   }
 </script>
 
-<script src="{{ .RootURL }}/static/htmx.min.js" integrity="sha384-0895/pl2MU10Hqc6jd4RvrthNlDiE9U1tWmX7WRESftEDRosgxNsQG/Ze9YMRzHq"></script>
+
 
 {{ template "footer" .}} {{ end }}

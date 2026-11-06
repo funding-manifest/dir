@@ -1,27 +1,12 @@
 {{ define "report" }}
-<div class="modal" aria-modal="true">
-    <div class="modal-header">
-        <h3 class="modal-title">Report this project</h3>
-        <label for="modal-1" class="modal-close">&times;</label>
-    </div>
-    <div class="modal-body">
-        <form hx-post="/report/{{ .Data.MGUID }}" hx-target="#report" hx-trigger="submit, load" class="submit"
-            aria-label="Submission form">
-            <div>
-                <label for="reason">Reason</label>
-                <p>
-                    <input id="reason" type="text" name="reason" placeholder="Reason for reporting this entry" required autofocus maxlength="300" />
-                </p>
-
-                {{ if .Data.EnableCaptcha }}
-                    <altcha-widget challengeurl="{{ .RootURL }}/api/captcha"></altcha-widget>
-                {{ end }}
-
-                <br />
-                <p><button type="submit">Submit</button></p>
-            </div>
-        </form>
-    </div>
-</div>
+<form hx-post="{{ .RootURL }}/report/{{ .Data.MGUID }}" hx-target="#report" aria-label="Report listing">
+    <label data-field for="reason">Reason
+        <textarea id="reason" name="reason" placeholder="Reason for reporting this entry" required maxlength="300" rows="4"></textarea>
+    </label>
+    {{ if .Data.EnableCaptcha }}
+        <altcha-widget challengeurl="{{ .RootURL }}/api/captcha"></altcha-widget>
+    {{ end }}
+    <button class="mt-4" type="submit">Submit report</button>
+</form>
 {{ if .Data.EnableCaptcha }}<script async defer src="{{ .RootURL }}/static/altcha.js?v={{ .AssetVer }}" type="module"></script>{{ end }}
 {{ end }}

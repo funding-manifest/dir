@@ -1,7 +1,7 @@
 {{ define "tags" }}
-<nav class="tags" aria-label="Tags">
+<nav class="hstack gap-2" aria-label="Tags">
   {{ range $t := . }}
-    <a href="/search?type=project&tag={{ $t }}" class="tag">{{ $t }}</a>
+    <a href="/search?type=project&tag={{ $t }}" class="badge outline">{{ $t }}</a>
   {{ end }}
 </nav>
 {{ end }}
