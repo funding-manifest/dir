@@ -1,11 +1,12 @@
 {{ define "search" }}
   {{ template "header" . }}
 
-  <h3>{{ .Data.Total }} result(s)</h3>
-
-  <nav class="hstack gap-1 mb-6" aria-label="Result pages">
-    {{ .Data.Pagination }}
-  </nav>
+  <div class="hstack justify-between mb-6">
+    <span class="text-light">{{ .Data.Total }} {{ .Data.Total | plural "result" "results" }}</span>
+    <nav aria-label="Result pages">
+      <menu class="buttons">{{ .Data.Pagination }}</menu>
+    </nav>
+  </div>
 
   {{ if eq .Data.QueryType "project" }}
     {{ template "project-list" . }}
@@ -13,9 +14,12 @@
     {{ template "entity-list" . }}
   {{ end }}
 
-  <nav class="hstack gap-1 mt-6" aria-label="Result pages">
-    {{ .Data.Pagination }}
-  </nav>
+  <div class="hstack justify-between mt-6">
+    <span class="text-light">{{ .Data.Total }} {{ .Data.Total | plural "result" "results" }}</span>
+    <nav aria-label="Result pages">
+      <menu class="buttons">{{ .Data.Pagination }}</menu>
+    </nav>
+  </div>
 
   {{ template "footer" .}}
 {{ end }}

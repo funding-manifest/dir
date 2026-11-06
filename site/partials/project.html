@@ -1,49 +1,36 @@
 {{ define "project" }}
-<header>
-  <div class="row">
-    <div class="col-9">
-      <div class="mb-4">
-        <h3 class="mb-2"><a href="/view/project/{{ .GUID }}">{{ .Name }}</a></h3>
-        <div class="hstack">
-          <a href="/view/{{ .Entity.ManifestGUID }}">
-            <img src="/static/ico-{{ .Entity.Type }}.svg" alt="" aria-hidden="true" /> {{ .Entity.Name }}
-            {{ if .Entity.NumProjects }}<span>({{ .Entity.NumProjects }} {{ .Entity.NumProjects | plural "project" "projects" }}</span>){{ end }}
-          </a>
-        </div>
-      </div>
-    </div>
-    <div class="col-3 col-end hstack">
-      {{ template "verified-link"
-        ( dict
-          "manifest_url" .Entity.ManifestURL
-          "target_url" .WebpageURL
-          "icon" "/static/ico-link.svg"
-          "label" false
-        )
-      }}
-      {{ template "verified-link"
-        ( dict
-          "manifest_url" .Entity.ManifestURL
-          "target_url" .RepositoryURL
-          "icon" "/static/ico-repo.svg"
-          "label" false
-        )
-      }}
-    </div>
+<div class="flex justify-between gap-4">
+  <div class="hstack gap-4">
+    <a href="/view/project/{{ .GUID }}" class="title">{{ .Name }}</a>
+    <span class="by">
+      <a href="/view/{{ .Entity.ManifestGUID }}"><img src="/static/ico-{{ .Entity.Type }}.svg" alt="" aria-hidden="true" /> {{ .Entity.Name }}</a>
+      {{ if .Entity.NumProjects }}({{ .Entity.NumProjects }} {{ .Entity.NumProjects | plural "project" "projects" }}){{ end }}
+    </span>
   </div>
-</header>
-
-<p aria-label="Project description">{{ abbrev 200 .Description }}</p>
-
-<footer class="hstack">
-  <span aria-label="License">
-      {{ $l := (index .Licenses 0) }}
-      {{ $len := sub (len .Licenses) 1 }}
-      <a href="/search?type=project&license={{ $l }}">
-        {{ trimPrefix "spdx:" $l }} {{ if (gt $len 0) }} +{{ $len }}{{ end }}
-      </a>
+  <span class="flex gap-2">
+    {{ template "verified-link"
+      ( dict
+        "manifest_url" .Entity.ManifestURL
+        "target_url" .WebpageURL
+        "icon" "/static/ico-link.svg"
+        "label" false
+      )
+    }}
+    {{ template "verified-link"
+      ( dict
+        "manifest_url" .Entity.ManifestURL
+        "target_url" .RepositoryURL
+        "icon" "/static/ico-repo.svg"
+        "label" false
+      )
+    }}
   </span>
-
+</div>
+<p>{{ abbrev 200 .Description }}</p>
+<div class="meta hstack gap-2">
+  {{ $l := (index .Licenses 0) }}
+  {{ $len := sub (len .Licenses) 1 }}
+  <a href="/search?type=project&license={{ $l }}" class="badge outline" aria-label="License: {{ trimPrefix "spdx:" $l }}{{ if (gt $len 0) }} and {{ $len }} more{{ end }}">{{ trimPrefix "spdx:" $l }}{{ if (gt $len 0) }} +{{ $len }}{{ end }}</a>
   {{ template "tags" .Tags }}
-</footer>
+</div>
 {{ end }}

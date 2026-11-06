@@ -1,19 +1,17 @@
 {{ define "browse" }}
 {{ template "header" . }}
 <section>
-  <div class="row">
-    <div class="col-9">
-      <nav class="hstack gap-1 mb-6" aria-label="Result pages">
-        {{ .Data.Pagination }}
-      </nav>
-    </div>
-    <div class="col-3 order vstack mb-6">
-      <label>Sort by<select name="order_by">
+  <div class="hstack justify-between mb-4">
+    <nav aria-label="Result pages">
+    <menu class="buttons">{{ .Data.Pagination }}</menu>
+  </nav>
+    <div class="order hstack">
+      <label class="hstack gap-2">Sort by <select name="order_by">
         <option value="created_at">Created</option>
         <option value="updated_at">Updated</option>
         <option value="name">Name</option>
       </select></label>
-      <label>Direction<select name="order">
+      <label class="hstack gap-2">Direction <select name="order">
         <option value="desc">Descending</option>
         <option value="asc">Ascending</option>
       </select></label>
@@ -21,7 +19,7 @@
   </div>
 
   {{ if eq (len .Data.Results) 0}}
-    <h3>No results</h3>
+    <h2>No results</h2>
   {{ end }}
 
   {{ if eq $.Data.Type "projects" }}
@@ -30,8 +28,8 @@
     {{ template "entity-list" . }}
   {{ end }}
 
-  <nav class="hstack gap-1 mb-6" aria-label="Result pages">
-    {{ .Data.Pagination }}
+  <nav class="mt-6" aria-label="Result pages">
+    <menu class="buttons">{{ .Data.Pagination }}</menu>
   </nav>
 
   </section>

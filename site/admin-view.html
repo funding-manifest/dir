@@ -5,7 +5,7 @@
     <div>
       <h3>Manifest List</h3>
 
-      <div>
+      <div role="group" aria-label="Filter by status">
         <button class="small" onclick="filterStatus('all')">All</button>
         <button class="small" onclick="filterStatus('active')">Active</button>
         <button class="small" onclick="filterStatus('pending')">Pending</button>
@@ -75,10 +75,10 @@
 
       <hr />
 
-      <div>
+      <nav aria-label="Manifest pages">
         <button class="small" onclick="prev()">Prev</button>
         <button class="small" onclick="next()">Next</button>
-      </div>
+      </nav>
     </div>
   </div>
 </section>
@@ -106,7 +106,7 @@
         .then(function (response) {
           if (response.ok) {
             // Set icon content to a tick
-            icon.textContent = "✓";
+            icon.textContent = "✓"; icon.title = "Status updated";
           } else {
             console.log("Failed to update status");
 

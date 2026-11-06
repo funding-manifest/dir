@@ -8,14 +8,14 @@
 	</p>
 
 	{{ if .Data.ErrMessage }}
-		<div role="alert" data-variant="danger" class="vstack mb-4">{{ .Data.ErrMessage }}</div>
+		<div role="alert" data-variant="danger" class="mb-4">{{ .Data.ErrMessage }}</div>
 	{{ end }}
 	{{ if .Data.Message }}
-		<div role="alert" data-variant="success" class="vstack mb-4">{{ .Data.Message }}</div>
+		<div role="alert" data-variant="success" class="mb-4">{{ .Data.Message }}</div>
 	{{ end }}
 
-	<div id="validation-error" role="alert" data-variant="danger" class="vstack mb-4" hidden></div>
-	<div id="validation-success" role="alert" data-variant="success" class="vstack mb-4" hidden>✓ Manifest is valid</div>
+	<div id="validation-error" role="alert" data-variant="danger" class="mb-4" hidden></div>
+	<div id="validation-success" role="alert" data-variant="success" class="mb-4" hidden><span aria-hidden="true">✓</span> Manifest is valid</div>
 
 	<br />
 	<form method="post" action="" class="validate">
@@ -26,7 +26,7 @@
 			</p>
 			<p>
 				<label for="validate-body">Manifest JSON body</label>
-				<textarea name="body" id="validate-body" rows="18" spellcheck="false" required placeholder="{}"></textarea>
+				<textarea name="body" id="validate-body" aria-describedby="validation-error" rows="18" spellcheck="false" required placeholder="{}"></textarea>
 			</p>
 			<p>
 				<button type="submit">Validate</button>
@@ -43,6 +43,7 @@
 		document.querySelectorAll(".validate [role=alert]").forEach((el) => el.hidden = true);
 
 		const body = document.querySelector("textarea[name=body]");
+		body.removeAttribute("aria-invalid");
 
 		// Format body JSON by parsing and stringifying.
 		try {
@@ -87,6 +88,7 @@
 		const err = document.querySelector("#validation-error");
 		err.hidden = false;
 		err.textContent = msg;
+		document.querySelector("#validate-body").setAttribute("aria-invalid", "true");
 	}
 </script>
 

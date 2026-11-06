@@ -1,7 +1,6 @@
 {{ define "crawl-error" }}
   {{ if and $.Data.Manifest.CrawlMessage (gt (len $.Data.Manifest.CrawlMessage) 0) }}
-    <hr />
-    <div role="alert" data-variant="danger" class="vstack mb-4">
+    <div role="alert" data-variant="danger" class="vstack mt-8">
       <p><strong>{{ $.Data.Manifest.UpdatedAt | date "Mon, 02 Jan 2006 15:04:05 MST" }}</strong></p>
 
       <p>There was a problem with this listing's <a href="{{ $.Data.Manifest.URL }}">funding.json manifest</a>.

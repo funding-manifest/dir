@@ -2,10 +2,10 @@
 {{ template "header" . }}
 
 <section class="channels" aria-labelledby="tab-history">
-	<h2>History ({{ len .Data.Manifest.Funding.History }})</h2>
+	<h2 id="history-title">Financial history</h2>
 
 	{{ if gt (len .Data.Manifest.Funding.History) 0 }}
-	<div class="table" tabindex="0" role="region" aria-label="Scrollable data table">
+	<div class="table" tabindex="0" role="region" aria-labelledby="history-title">
 		<table>
 			<thead>
 				<tr>

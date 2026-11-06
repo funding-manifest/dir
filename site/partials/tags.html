@@ -1,7 +1,5 @@
 {{ define "tags" }}
-<nav class="hstack gap-2" aria-label="Tags">
-  {{ range $t := . }}
-    <a href="/search?type=project&tag={{ $t }}" class="badge outline">{{ $t }}</a>
-  {{ end }}
-</nav>
+<span class="tags" role="group" aria-label="Tags">
+  {{- range $i, $t := . }}{{ if $i }}, {{ end }}<a href="/search?type=project&tag={{ $t }}">{{ $t }}</a>{{ end -}}
+</span>
 {{ end }}

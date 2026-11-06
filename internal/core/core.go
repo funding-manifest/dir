@@ -199,22 +199,21 @@ func (c *Core) DeleteManifest(id int, guid string) error {
 	return nil
 }
 
+// TagCount is a tag and the number of projects referencing it.
+type TagCount struct {
+	Tag   string `db:"tag" json:"tag"`
+	Count int    `db:"tag_count" json:"count"`
+}
+
 // GetTopTags returns top N tags referenced across projects.
-func (c *Core) GetTopTags(limit int) ([]string, error) {
-	res := []struct {
-		Tag string `db:"tag"`
-	}{}
+func (c *Core) GetTopTags(limit int) ([]TagCount, error) {
+	var res []TagCount
 	if err := c.q.GetTopTags.Select(&res, limit); err != nil {
 		c.log.Printf("error fetching top tags: %v", err)
 		return nil, err
 	}
 
-	tags := make([]string, 0, len(res))
-	for _, t := range res {
-		tags = append(tags, t.Tag)
-	}
-
-	return tags, nil
+	return res, nil
 }
 
 // GetRecentProjects retrieves N recently updated projects.

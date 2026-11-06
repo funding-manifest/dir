@@ -2,13 +2,13 @@
 {{ template "header" . }}
 
 <section aria-labelledby="tab-funding">
-	<h2>Plans ({{ len .Data.Manifest.Funding.Plans }})</h2>
-	<div class="table" tabindex="0" role="region" aria-label="Scrollable data table">
+	<h2 id="plans-title">Plans</h2>
+	<div class="table" tabindex="0" role="region" aria-labelledby="plans-title">
 		<table>
 			<thead>
 				<tr>
-					<th scope="col">Plan</th>
-					<th class="align-right">Amount</th>
+					<th scope="col" width="50%">Plan</th>
+					<th scope="col" class="align-right">Amount</th>
 					<th scope="col">Frequency</th>
 					<th scope="col">Channel(s)</th>
 				</tr>
@@ -28,7 +28,7 @@
 							<span class="text-light">{{ title $p.Frequency }}</span>
 						</td>
 						<td>
-							<ul>
+							<ul class="unstyled">
 							{{ range $c := $p.Channels }}
 								{{- $ch := index $.Data.Manifest.Channels $c -}}
 								<li><a href="#channel-{{ $ch.GUID }}">{{ title $ch.GUID }}</a></li>
@@ -42,9 +42,9 @@
 	</div>
 </section>
 
-<section class="channels">
-	<h2>Payment channels ({{ len .Data.Manifest.Funding.Channels }})</h2>
-	<div class="table" tabindex="0" role="region" aria-label="Scrollable data table">
+<section class="channels mt-8" aria-labelledby="channels-title">
+	<h2 id="channels-title">Payment channels</h2>
+	<div class="table" tabindex="0" role="region" aria-labelledby="channels-title">
 		<table>
 			<thead>
 				<tr>

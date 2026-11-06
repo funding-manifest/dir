@@ -2,7 +2,7 @@
   {{ template "header" . }}
 
 
-  <h3>{{ .Data.Total }} Directory</h3>
+  <h2>{{ .Data.Total }} Directory</h2>
 
   {{ if eq .Data.Q.Type "project" }}
     {{ template "project-list" . }}
@@ -10,8 +10,8 @@
     {{ template "entity-list" . }}
   {{ end }}
 
-  <nav class="hstack gap-1 mt-6" aria-label="Result pages">
-    {{ .Data.Pagination }}
+  <nav class="mt-6" aria-label="Result pages">
+    <menu class="buttons">{{ .Data.Pagination }}</menu>
   </nav>
 
   {{ template "footer" .}}

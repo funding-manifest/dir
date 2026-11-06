@@ -4,29 +4,29 @@
 <section aria-labelledby="tab-entity">
     <header>
       <div class="row">
-        <div class="col-9">
+        <div class="col-8">
           <div>{{ Nl2br $.Data.Manifest.Entity.Description }}</div>
 
-          <hr />
-          <p>
+          <p class="mt-6">
             <a href="{{ $.RootURL }}/view/funding/{{ $.Data.Manifest.GUID }}" class="button">
-
-              Fund this {{ if eq $.Data.Manifest.Entity.Type "other" }}entity{{ else }}{{ $.Data.Manifest.Entity.Type }}{{ end }}
+              Fund this {{ if eq $.Data.Manifest.Entity.Type "other" }}entity{{ else }}{{ $.Data.Manifest.Entity.Type }}{{ end }} <span aria-hidden="true">&raquo;</span>
             </a>
           </p>
         </div>
-        <div class="col-3 col-end vstack" role="region" aria-label="Contact">
+        <div class="col-4 box" role="region" aria-labelledby="contact-title">
+          <h2 id="contact-title">Contact</h2>
+          <div class="vstack gap-2">
           {{ if .Data.Manifest.Entity.Phone }}
             <div >
               <a href="tel:{{ .Data.Manifest.Entity.Phone }}" title="Phone {{ .Data.Manifest.Entity.Phone }}">
-                <span><img src="{{ .RootURL }}/static/ico-phone.svg" alt="" /> {{ .Data.Manifest.Entity.Phone }}</span>
+                <img src="{{ .RootURL }}/static/ico-phone.svg" alt="" /> {{ .Data.Manifest.Entity.Phone }}
               </a>
             </div>
           {{ end }}
 
           <div >
             <a href="mailto:{{ .Data.Manifest.Entity.Email }}" title="E-mail {{ .Data.Manifest.Entity.Email }}">
-              <span><img src="{{ .RootURL }}/static/ico-email.svg" alt="" /> {{ .Data.Manifest.Entity.Email }}</span>
+              <img src="{{ .RootURL }}/static/ico-email.svg" alt="" /> {{ .Data.Manifest.Entity.Email }}
             </a>
           </div>
 
@@ -43,11 +43,10 @@
 
           <div >
             <a href="{{ .Data.Manifest.URLStr }}" rel="noreferrer nofollow" title="Open manifest file">
-              <span>
-                <img alt="" src="{{ .RootURL }}/static/ico-code.svg" /> Manifest
-              </span>
+              <img alt="" src="{{ .RootURL }}/static/ico-code.svg" /> Manifest
             </a>
           </div>
+        </div>
         </div>
       </div>
     </header>

@@ -119,7 +119,7 @@ func handleIndexPage(c echo.Context) error {
 	out := struct {
 		Page
 		Index   bool
-		Tags    []string
+		Tags    []core.TagCount
 		Results []models.Project
 	}{}
 	out.Index = true
@@ -135,7 +135,12 @@ func handleGetTags(c echo.Context) error {
 		app = c.Get("app").(*App)
 	)
 
-	tags, _ := app.core.GetTopTags(500)
+	res, _ := app.core.GetTopTags(500)
+
+	tags := make([]string, 0, len(res))
+	for _, t := range res {
+		tags = append(tags, t.Tag)
+	}
 	return c.JSON(http.StatusOK, okResp{tags})
 }
 
@@ -175,9 +180,10 @@ func handleValidatePage(c echo.Context) error {
 			out.ErrMessage = err.Error()
 			return c.Render(http.StatusBadRequest, "validate", out)
 		}
+
+		out.Message = "Manifest is valid"
 	}
 
-	out.Message = "Manifest is valid"
 	return c.Render(http.StatusOK, "validate", out)
 }
 
@@ -529,6 +535,14 @@ func handleSearchPage(c echo.Context) error {
 	qp := url.Values{}
 	qp.Set("q", query)
 	qp.Set("type", typ)
+	qp["tag"] = tags
+	qp["license"] = licenses
+	if orderBy != "" {
+		qp.Set("order_by", orderBy)
+	}
+	if order != "" {
+		qp.Set("order", order)
+	}
 
 	heading := abbrev(query, 50)
 	if heading != "" {
@@ -776,12 +790,18 @@ func matchHostname(host, pattern string) bool {
 	return false
 }
 
-// paginationHTML adapts the paginator's generated links to Oat buttons.
+// paginationHTML adapts the paginator's generated links to Oat's pagination:
+// button links in list items, to be wrapped in a <menu class="buttons">.
 func paginationHTML(markup string) template.HTML {
+	const ellipsis = `<li><a class="button outline small" aria-disabled="true">&hellip;</a></li>`
+
 	return template.HTML(strings.NewReplacer(
-		`class="pg-page pg-selected"`, `class="button small" aria-current="page"`,
-		`class="pg-page"`, `class="button outline small"`,
-		`class="pg-page-first"`, `class="button outline small"`,
-		`class="pg-page-last"`, `class="button outline small"`,
+		`<a class="pg-page pg-selected"`, `<li><a class="button small" aria-current="page"`,
+		`<a class="pg-page"`, `<li><a class="button outline small"`,
+		`<a class="pg-page-first"`, `<li><a class="button outline small"`,
+		`<a class="pg-page-last"`, `<li><a class="button outline small"`,
+		`</a>`, `</a></li>`,
+		`<span class="pg-page-ellipsis-first">...</span>`, ellipsis,
+		`<span class="pg-page-ellipsis-last">...</span>`, ellipsis,
 	).Replace(markup))
 }

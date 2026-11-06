@@ -6,20 +6,15 @@
         aria-label="Visit {{ .target_url.URL }}{{ if not $status.Verified }} (unverified){{ end }}"
         {{ if not $status.Verified }}data-unverified="true"{{ end }}
     >
-
-        {{ if (and $status.Verified (.label)) }}
-            <img src="/static/ico-tick.svg" alt="Verified" aria-hidden="true" />
-        {{ end }}
-        {{ if not $status.Verified}}
-            <img src="/static/ico-warning.svg" alt="Unverified" aria-hidden="true" />
-        {{ end }}
-
-        {{ if .icon }}
+        {{- if (and $status.Verified (.label)) -}}
+            <img src="/static/ico-tick.svg" alt="" aria-hidden="true" />
+        {{- end -}}
+        {{- if not $status.Verified -}}
+            <img src="/static/ico-warning.svg" alt="" aria-hidden="true" />
+        {{- end -}}
+        {{- if .icon -}}
             <img src="{{ .icon }}" alt="" aria-hidden="true" />
-        {{ end }}
-
-        {{ if .label }}
-            {{ trimPrefix "http://" (trimPrefix "https://" .target_url.URL) }}
-        {{ end }}
+        {{- end -}}
+        {{- if .label }} {{ trimPrefix "http://" (trimPrefix "https://" .target_url.URL) }}{{ end -}}
     </a>
 {{ end }}

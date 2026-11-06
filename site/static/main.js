@@ -48,3 +48,13 @@ function reportError(event) {
     const report = document.querySelector("#report");
     report.textContent = "The report could not be loaded or submitted. Please close this dialog and try again.";
 }
+
+// Toggle the light/dark theme and remember the choice.
+const themeToggle = document.querySelector("#theme-toggle");
+themeToggle?.setAttribute("aria-pressed", document.documentElement.dataset.theme === "dark");
+themeToggle?.addEventListener("click", () => {
+    const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    themeToggle.setAttribute("aria-pressed", theme === "dark");
+    try { localStorage.setItem("theme", theme); } catch (e) {}
+});

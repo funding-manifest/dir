@@ -4,58 +4,42 @@
 <section aria-labelledby="tab-project">
   {{ $r := .Data.Project }}
     <div class="row">
-      <div class="col-7">
-        <div aria-label="Project description">{{ Nl2br $r.Description }}</div>
-
-        <hr />
-        <p>
-          <a href="{{ $.RootURL }}/view/funding/{{ $.Data.Manifest.GUID }}" class="button">
-
-            Fund this project
-          </a>
+      <div class="col-8">
+        <div>{{ Nl2br $r.Description }}</div>
+        <p class="mt-6">
+          <a href="{{ $.RootURL }}/view/funding/{{ $.Data.Manifest.GUID }}" class="button">Fund this project <span aria-hidden="true">&rarr;</span></a>
         </p>
       </div>
 
-      <div class="col-4 col-end" role="region" aria-label="Properties">
-        <div class="card vstack gap-6">
-          <div role="region" aria-labelledby="links-title">
-            <h2 id="links-title">Links</h2>
-            <div class="vstack gap-2">
-              {{ template "verified-link"
-                ( dict
-                  "manifest_url" $.Data.Manifest.URL
-                  "target_url" $r.WebpageURL
-                  "icon" "/static/ico-link.svg"
-                  "label" true
-                )
-              }}
-              {{ template "verified-link"
-                ( dict
-                  "manifest_url" $.Data.Manifest.URL
-                  "target_url" $r.RepositoryURL
-                  "icon" "/static/ico-repo.svg"
-                  "label" true
-                )
-              }}
-            </div>
-          </div><!-- links -->
-
-          <div role="region" aria-labelledby="license-title">
-            <h2 id="license-title">License</h2>
-            <ul class="unstyled">
-            {{ range $l := $r.Licenses }}
-              <li class="text-light">
-                  <a href="/search?type=project&license={{ $l }}">{{ trimPrefix "spdx:" $l }}</a>
-              </li>
-            {{ end }}
-            </ul>
-          </div><!-- licenses -->
-
-          <div role="region" aria-labelledby="tags-title">
-            <h2 id="tags-title">Tags</h2>
-            {{ template "tags" $r.Tags }}
-          </div><!-- tags -->
-        </div><!-- props -->
+      <div class="col-4 box" role="region" aria-labelledby="details-title">
+        <h2 id="details-title">Details</h2>
+        <div class="vstack gap-2">
+          <small class="text-light">Links</small>
+          {{ template "verified-link"
+            ( dict
+              "manifest_url" $.Data.Manifest.URL
+              "target_url" $r.WebpageURL
+              "icon" "/static/ico-link.svg"
+              "label" true
+            )
+          }}
+          {{ template "verified-link"
+            ( dict
+              "manifest_url" $.Data.Manifest.URL
+              "target_url" $r.RepositoryURL
+              "icon" "/static/ico-repo.svg"
+              "label" true
+            )
+          }}
+        </div>
+        <p>
+          <small class="text-light">License</small><br />
+          {{ range $i, $l := $r.Licenses }}{{ if $i }}, {{ end }}<a href="/search?type=project&license={{ $l }}">{{ trimPrefix "spdx:" $l }}</a>{{ end }}
+        </p>
+        <p>
+          <small class="text-light">Tags</small><br />
+          {{ template "tags" $r.Tags }}
+        </p>
       </div>
     </div>
 

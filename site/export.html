@@ -6,16 +6,16 @@
     <code>manifest_json</code> field is a double quote escaped JSON string.
 </p>
 
-<h3>Fields</h3>
+<h2>Fields</h2>
 <p><code>id, url, created_at, updated_at, status, manifest_json</code></p>
 
 <br /><br />
 {{ if gt .Data.File.Size 0 }}
-    <h3>Download</h3>
+    <h2>Download</h2>
     <p>{{ .Data.File.Name }}. Last modified on {{ .Data.File.LastModified | date "Mon, 02 Jan 2006 15:04 MST" }}.</p>
     <p><a href="/{{ .Data.File.Name }}" class="button">Download ({{ div .Data.File.Size 1024 }}) KB</a></p>
 {{ else }}
-    <p>Error. Dump file not found.</p>
+    <div role="alert" data-variant="danger">Error. Dump file not found.</div>
 {{ end }}
 
 {{ template "footer" .}}

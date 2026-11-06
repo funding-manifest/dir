@@ -119,7 +119,7 @@ UPDATE manifests SET status=$2 WHERE id=$1;
 UPDATE manifests SET updated_at=NOW() WHERE id=$1;
 
 -- name: get-top-tags
-SELECT tag FROM top_tags LIMIT $1;
+SELECT tag, tag_count FROM top_tags LIMIT $1;
 
 -- name: update-crawl-error
 UPDATE manifests SET

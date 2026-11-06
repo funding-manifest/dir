@@ -22,19 +22,19 @@
 </form>
 
 {{ if .Data.ErrMessage }}
-    <div role="alert" data-variant="danger" class="vstack mb-4">{{ .Data.ErrMessage }}</div>
+    <div role="alert" data-variant="danger" class="mb-4">{{ .Data.ErrMessage }}</div>
 {{ else if eq .Data.Message "success" }}
-    <div role="alert" data-variant="success" class="vstack mb-4">
+    <div role="alert" data-variant="success" class="mb-4">
         The manifest has been submitted.
     </div>
 {{ else if ne .Data.Message "" }}
-    <div role="alert" class="vstack mb-4">
+    <div role="alert" class="mb-4">
       {{ .Data.Message }}
     </div>
 {{ end }}
 
 <hr />
-<h3>What is a funding.json manifest?</h3>
+<h2>What is a funding.json manifest?</h2>
 <p>
   A funding.json manifest is a JSON file that describes the funding requirements and financial needs of a project. See <a href="https://fundingjson.org">fundingjson.org</a>.
 </p>

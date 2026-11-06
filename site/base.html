@@ -9,72 +9,75 @@
   <meta name="keywords" content="foss funding, open source funding, funding manifest, free software funding, directory" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta property="og:image" content="{{ .RootURL }}/static/thumb.png">
-  <link rel="shortcut icon" href="{{ .RootURL }}/static/favicon.png" />
+  <script>
+    // Apply the saved theme before first paint. Light is the default.
+    try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch (e) {}
+  </script>
+  <link rel="shortcut icon" href="{{ .RootURL }}/static/favicon-fundingjson.png" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" />
   <link rel="stylesheet" type="text/css" media="screen" href="{{ .RootURL }}/static/vendor/oat/oat.min.css?v={{ .AssetVer }}" />
   <link rel="stylesheet" type="text/css" media="screen" href="{{ .RootURL }}/static/style.css?v={{ .AssetVer }}" />
 </head>
 
 <body>
 <a href="#main" class="skip-link button">Skip to content</a>
-<header class="container mt-6">
-      <div class="hstack justify-between mb-8">
-        <a href="{{ .RootURL }}/" aria-label="FLOSS/Fund directory home"><img class="logo" src="{{ .RootURL }}/static/logo.svg" alt="FLOSS/Fund directory" /></a>
-        <nav class="hstack" aria-label="Main navigation">
-          <a href="{{ .RootURL }}/submit">Submit</a>
-          <a href="{{ .RootURL }}/browse/projects">Browse</a>
-          <a href="https://floss.fund">FLOSS/Fund</a>
+<header class="container mt-4">
+      <div class="hstack justify-between mb-4">
+        <a href="{{ .RootURL }}/" class="brand hstack gap-2" aria-label="funding.json directory home">
+          <img src="{{ .RootURL }}/static/logo-fundingjson.svg" alt="funding.json" />
+          <span>directory</span>
+        </a>
+        <nav class="main-nav hstack gap-6" aria-label="Main navigation">
+          <a href="{{ .RootURL }}/browse/projects">browse</a>
+          <a href="{{ .RootURL }}/submit">submit a project</a>
         </nav>
       </div>
 
       {{ $q := HasField .Data "QueryType" }}
-      <form action="{{ $.RootURL }}/search" class="search mb-8" role="search" aria-label="Directory">
-        <label for="search-query">Search the directory</label>
-        <fieldset class="group mb-2">
-          <input id="search-query" type="search" name="q" required maxlength="128" value="{{ if $q }}{{ .Data.Query }}{{ end }}"
+      <form action="{{ $.RootURL }}/search" class="search hstack gap-2 mb-6" role="search" aria-label="Directory">
+        <fieldset class="group">
+          <input id="search-query" type="search" name="q" required maxlength="128" aria-label="Search query" value="{{ if $q }}{{ .Data.Query }}{{ end }}" autofocus 
             placeholder="Project name, author, or tag" />
+          <select name="type" aria-label="Search in">
+            <option value="project">all projects</option>
+            <option value="entity" {{ if and $q (eq .Data.QueryType "entity") }}selected{{ end }}>all entities</option>
+          </select>
           <button type="submit">Search</button>
-        </fieldset>
-        <fieldset class="hstack">
-          <legend>Search for</legend>
-          <label><input type="radio" name="type" value="project" {{ if or (not $q) (eq .Data.QueryType "project") }}checked{{ end }} /> Projects</label>
-          <label><input type="radio" name="type" value="entity" {{ if and $q (eq .Data.QueryType "entity") }}checked{{ end }} /> Entities</label>
         </fieldset>
       </form>
 
       {{ if HasField .Data "Manifest" }}
-        <div class="mb-6">
-          <div class="row">
-            <div class="col-8">
-              <h1>{{ .Data.Heading }}</h1>
-              <div class="text-light">
-                {{ if and (HasField .Data "Project") (ne .Data.Project.GUID "") }}
-                  <a href="{{ .RootURL }}/view/{{ .Data.Manifest.GUID }}">
-                    by <img src="{{ .RootURL }}/static/ico-{{ .Data.Manifest.Entity.Type }}.svg" alt="" aria-hidden="true" /> {{ title .Data.Manifest.Entity.Name }}
-                  </a>
-                {{ else }}
-                    <img src="{{ .RootURL }}/static/ico-{{ .Data.Manifest.Entity.Type }}.svg" alt="" aria-hidden="true" /> {{ title .Data.Manifest.Entity.Type }}
-                {{ end }}
-              </div><!-- subheading -->
+        <div class="flex justify-between gap-4 mt-4">
+          <div>
+            <h1 class="mb-2">{{ .Data.Heading }}</h1>
+            <div class="text-light">
+              <img src="{{ .RootURL }}/static/ico-{{ .Data.Manifest.Entity.Type }}.svg" alt="" aria-hidden="true" />
+              {{ if and (HasField .Data "Project") (ne .Data.Project.GUID "") }}
+                by <a href="{{ .RootURL }}/view/{{ .Data.Manifest.GUID }}">{{ .Data.Manifest.Entity.Name }}</a>
+              {{ else }}
+                {{ title .Data.Manifest.Entity.Type }}
+              {{ end }}
             </div>
-            <div class="col-4 col-end">
-              <button type="button" class="outline small" commandfor="report-dialog" command="show-modal"
-                hx-get="{{ .RootURL }}/report/{{ .Data.Manifest.GUID }}" hx-target="#report">Report listing</button>
-            </div>
-
+          </div>
+          <div>
+            <button type="button" class="ghost small" commandfor="report-dialog" command="show-modal" aria-haspopup="dialog"
+              hx-get="{{ .RootURL }}/report/{{ .Data.Manifest.GUID }}" hx-target="#report">
+              <img src="{{ .RootURL }}/static/ico-flag.svg" alt="" aria-hidden="true" /> Report listing
+            </button>
           </div>
         </div>
       {{ else if .Data.Heading }}
-        <h1>{{ .Data.Heading }}</h1>
+        <h1 class="mt-4 mb-2">{{ .Data.Heading }}</h1>
       {{ end }}
 
       {{ if .Data.Tabs }}
-        <nav class="hstack gap-2 mt-6" aria-label="Listing sections">
-        {{ range $t := .Data.Tabs }}
-          <a href="{{ $t.URL }}" id="tab-{{ $t.ID }}" class="button small {{ if not $t.Selected }}outline{{ end }}" {{ if $t.Selected }}aria-current="page"{{ end }}>
-            <span>{{ $t.Label }}</span>
-          </a>
-        {{ end }}
+        <nav class="tabs mt-4" aria-label="Listing sections">
+          {{ range $t := .Data.Tabs }}
+            <a href="{{ $t.URL }}" id="tab-{{ $t.ID }}" {{ if $t.Selected }}aria-current="page"{{ end }}>{{ $t.Label }}</a>
+          {{ end }}
         </nav>
       {{ end }}
 </header>
@@ -97,7 +100,7 @@
     <header><h2 id="unverified-title">Unverified URL</h2></header>
     <div>
       <p>The funding manifest has not provided proof via <code>wellKnown</code> that this link is associated with it.
-        <a href="https://fundingjson.org/#wellknown" target="_blank" rel="noreferrer">Learn more</a>.</p>
+        <a href="https://fundingjson.org/#wellknown" target="_blank" rel="noreferrer">Learn more<span class="sr-only"> (opens in a new tab)</span></a>.</p>
       <p id="unverified-destination" class="text-light"></p>
     </div>
     <footer>
@@ -106,11 +109,23 @@
     </footer>
   </dialog>
 
-  <footer class="container text-light mb-6">
-    <hr />
-    &copy; 2024. <a href="https://floss.fund">FLOSS/Fund</a>.
-    Listing content licensed under CC BY-SA 4.0.
-    <a href="https://github.com/floss-fund/portal">Source.</a>
+  <footer class="container align-center mt-8 mb-6">
+    <nav class="box" aria-labelledby="explore-title">
+      <p class="hstack justify-center gap-6">
+        <a href="{{ .RootURL }}/submit">submit project</a>
+        <a href="{{ .RootURL }}/validate">validate manifest</a>
+        <a href="{{ .RootURL }}/browse/export">export data</a>
+        <a href="https://fundingjson.org">funding.json</a>
+        <a href="https://github.com/floss-fund/portal">source</a>
+        <button type="button" id="theme-toggle" class="ghost small icon" aria-pressed="false" aria-label="Dark theme" title="Toggle dark theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+      </p>
+    </nav>
+    <p class="meta mt-4">&copy; 2024 <a href="https://floss.fund">FLOSS/Fund</a>. Listing content licensed under CC BY-SA 4.0.</p>
   </footer>
   <script type="module" src="{{ .RootURL }}/static/vendor/oat/oat.min.js?v={{ .AssetVer }}"></script>
   <script type="module" src="{{ .RootURL }}/static/htmx.min.js?v={{ .AssetVer }}"></script>
